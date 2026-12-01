@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+project(Lab1)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+add_executable(task1_1 task1_1.cpp)
+add_executable(task1_2 task1_2.cpp)
+add_executable(task1_3 task1_3.cpp)

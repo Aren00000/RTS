@@ -1,0 +1,5 @@
+C:/Users/Megaboook/OneDrive/Desktop/СРВ/Laba_1/build-debug/CMakeFiles/task1_1.dir
+C:/Users/Megaboook/OneDrive/Desktop/СРВ/Laba_1/build-debug/CMakeFiles/task1_2.dir
+C:/Users/Megaboook/OneDrive/Desktop/СРВ/Laba_1/build-debug/CMakeFiles/task1_3.dir
+C:/Users/Megaboook/OneDrive/Desktop/СРВ/Laba_1/build-debug/CMakeFiles/ALL_BUILD.dir
+C:/Users/Megaboook/OneDrive/Desktop/СРВ/Laba_1/build-debug/CMakeFiles/ZERO_CHECK.dir
