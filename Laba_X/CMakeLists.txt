@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(LabX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+find_package(Threads REQUIRED)
+add_executable(taskx taskx.cpp)
+target_compile_definitions(taskx PRIVATE NOMINMAX)
+target_link_libraries(taskx Threads::Threads psapi)
