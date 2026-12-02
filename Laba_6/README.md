@@ -40,15 +40,6 @@ cmake --build build --config Release
 
 ![point2](screenshots/lab6_2.png)
 
-Фрагмент вывода:
-```
-[Ar                                      ] 5%
-[ArenA                                    ] 10%
-[ArenAr                                   ] 15%
-...
-[ArenArenArenArenArenArenArenArenArenAren] 100%
-work finished
-```
 
 ## Зачем нужен promise (по вопросам лабораторной)
 1. Promise — объект, управляющий состоянием корутины, её результатом и жизненным циклом: создание (`get_return_object`), старт (`initial_suspend`), завершение (`final_suspend`, `return_void`), исключения (`unhandled_exception`), передача значений (`yield_value`).
