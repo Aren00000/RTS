@@ -13,3 +13,4 @@ cmake-build-*/
 *.idb
 *.tlog
 *.log
+build*/
