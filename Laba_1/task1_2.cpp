@@ -10,7 +10,7 @@ long long factorial() {
 }
 
 int main() {
-    volatile long long sum = 0;
+    long long sum = 0;
     clock_t start = clock();
     for (int i = 0; i < 10000000; ++i) {
         sum += factorial();

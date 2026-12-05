@@ -1,7 +1,7 @@
 #include <iostream>
 #include <thread>
 #include <string>
-#include <chrono>
+#include <time.h>
 
 long long factorial() {
     long long res = 1;
@@ -11,34 +11,28 @@ long long factorial() {
     return res;
 }
 
-void Func(std::string name, volatile long long& sum) {
+void Func(std::string name) {
+    long long sum = 0;
     for (int i = 0; i < 10000000; ++i) {
         sum += factorial();
     }
+    std::cout << name << ": " << sum << std::endl;
 }
 
 int main() {
-    alignas(64) volatile long long sum1 = 0;
-    alignas(64) volatile long long sum2 = 0;
-
-    auto start = std::chrono::high_resolution_clock::now();
-    std::thread thread1(Func, "t1", std::ref(sum1));
-    std::thread thread2(Func, "t2", std::ref(sum2));
+    clock_t start = clock();
+    std::thread thread1(Func, "t1");
+    std::thread thread2(Func, "t2");
     thread1.join();
     thread2.join();
-    auto end = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> diff = end - start;
+    clock_t end = clock();
+    std::cout << "threads: " << (double)(end - start) / CLOCKS_PER_SEC << std::endl;
 
-    std::cout << "threads: " << diff.count() << std::endl;
-
-    alignas(64) volatile long long sum_seq = 0;
-    auto start_seq = std::chrono::high_resolution_clock::now();
-    Func("seq1", sum_seq);
-    Func("seq2", sum_seq);
-    auto end_seq = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> diff_seq = end_seq - start_seq;
-
-    std::cout << "sequential: " << diff_seq.count() << std::endl;
+    clock_t start_seq = clock();
+    Func("seq1");
+    Func("seq2");
+    clock_t end_seq = clock();
+    std::cout << "sequential: " << (double)(end_seq - start_seq) / CLOCKS_PER_SEC << std::endl;
 
     return 0;
 }
