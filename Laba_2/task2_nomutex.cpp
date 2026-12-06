@@ -1,13 +1,13 @@
 #include <iostream>
 #include <thread>
 #include <string>
-#include <chrono>
+#include <time.h>
 #include <cstdlib>
 
 void Func(std::string name) {
     long double i = 0;
-    auto start = std::chrono::steady_clock::now();
-    while (std::chrono::steady_clock::now() - start < std::chrono::seconds(1)) {
+    clock_t start = clock();
+    while (clock() - start < CLOCKS_PER_SEC) {
         i += 1e-9L;
     }
     std::cout << name << ": " << i << std::endl;
