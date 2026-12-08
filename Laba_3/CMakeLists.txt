@@ -1,7 +1,0 @@
-cmake_minimum_required(VERSION 3.10)
-project(Lab3)
-set(CMAKE_CXX_STANDARD 11)
-set(CMAKE_CXX_STANDARD_REQUIRED True)
-find_package(Threads REQUIRED)
-add_executable(task3 task3.cpp)
-target_link_libraries(task3 Threads::Threads)
