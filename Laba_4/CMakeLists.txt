@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(Lab4)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+find_package(Threads REQUIRED)
+add_executable(task4 task4.cpp)
+target_compile_options(task4 PRIVATE /source-charset:utf-8 /execution-charset:.866)
+target_link_libraries(task4 Threads::Threads)
